@@ -182,24 +182,15 @@ footer{background:#0d0c0a;color:#e8d7b7;border-top:2px solid #b58a45}footer smal
   font-size:0;
   color:transparent;
 }
-/* Banner institucional: ocupa todo el ancho sin recortar ni deformar la imagen */
-.brand-header{
-  display:flex !important;
-  justify-content:center;
-  align-items:center;
-  width:100%;
-  padding:0 !important;
-  margin:0;
-  background:#050403 !important;
-  overflow:hidden;
+/* Ajuste de encabezado para escritorio: mantener toda la imagen visible, centrada y sin recortar laterales. */
+@media (min-width: 851px){
+  .brand-header{width:100%;height:clamp(260px, 31vw, 430px);min-height:0;display:flex!important;align-items:center;justify-content:center;background:#050403!important;overflow:hidden}
+  .brand-header .header-art{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;margin:0 auto}
 }
-.brand-header .header-art{
-  display:block;
-  width:100%;
-  max-width:none;
-  height:auto;
-  object-fit:contain;
-  object-position:center;
+/* En celulares se conserva la proporción natural del arte. */
+@media (max-width:850px){
+  .brand-header{width:100%;height:auto;min-height:0;display:block!important;background:#050403!important;overflow:hidden}
+  .brand-header .header-art{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;margin:0 auto}
 }
 </style></head>
 <body>
